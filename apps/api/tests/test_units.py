@@ -278,3 +278,14 @@ def test_export_cmd_crop_zoom():
     joined = " ".join(cmd)
     assert "crop=" in joined
     assert "-an" in cmd
+
+# --- configuration defaults -------------------------------------------------
+
+
+def test_upload_limit_defaults_to_2gb():
+    """Uploads must be allowed up to 2 GB out of the box (no env file)."""
+    from app.config import Settings
+
+    s = Settings(_env_file=None)
+    assert s.max_upload_mb >= 2048, "upload cap must be at least 2 GiB"
+    assert s.max_upload_mb * 1024 * 1024 >= 2 * 1000 * 1000 * 1000  # >= 2 GB (SI)
